@@ -7,6 +7,7 @@ Python 3.11+, pywebview (WebView2 on Windows), hand-written HTML/CSS/JS.
 
 ```bat
 py -3.11 setup.py
+!dowonload  webview2 from https://developer.microsoft.com/microsoft-edge/webview2/
 ```
 
 Any newer Python works too. Windows 10/11 normally has the Edge WebView2 Runtime already; if it is missing, setup and
