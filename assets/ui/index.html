@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="__THEME__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; font-src data:; img-src data:">
+<title>Acode</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="toggleSidebar" title="Toggle explorer (Ctrl+B)" data-icon="sidebar"></button>
+  <span class="brand">Acode</span>
+  <span class="crumb" id="crumb">No project</span>
+  <span class="spacer"></span>
+  <div class="segmented" id="runMode" title="Auto splits work across tiers when two or more models are active">
+    <button data-mode="auto">Pipeline</button>
+    <button data-mode="solo">Solo</button>
+  </div>
+  <button class="icon-btn" id="themeBtn" title="Light / Black mode" data-icon="moon"></button>
+  <button class="icon-btn" id="toggleInspector" title="Toggle inspector (Ctrl+I)" data-icon="panel"></button>
+  <button class="btn" id="settingsBtn">Settings</button>
+</header>
+
+<main class="layout" id="layout">
+  <aside class="sidebar">
+    <div class="side-actions">
+      <button class="btn" id="openFolder">Open folder</button>
+      <button class="btn" id="openArchive">Open archive</button>
+    </div>
+    <select id="recent" aria-label="Recent projects"></select>
+    <div class="section-title">Explorer <span class="badge" id="archiveBadge" hidden></span></div>
+    <div class="tree" id="tree"></div>
+    <button class="btn ghost" id="exportArchive">Export as archive</button>
+  </aside>
+
+  <section class="workspace">
+    <div class="stream" id="stream">
+      <div class="empty" id="empty">
+        <h1>What should we build?</h1>
+        <p>Open a folder or archive, choose your models in Settings, then describe the task.</p>
+      </div>
+    </div>
+    <div class="banner" id="banner" hidden>
+      <div class="banner-text"><strong>Unfinished task</strong><span id="bannerGoal"></span></div>
+      <button class="btn primary" id="resumeBtn">Resume</button>
+    </div>
+    <div class="promptbar">
+      <textarea id="prompt" rows="2" placeholder="Describe a task. Enter to send, Shift+Enter for a new line."></textarea>
+      <div class="prompt-foot">
+        <div class="pills" id="pills"></div>
+        <label class="switch" title="Reassign work to another model when one fails (saved per project)">
+          <input type="checkbox" id="failover"><span class="track"></span>Auto-failover
+        </label>
+        <button class="btn" id="stopBtn" hidden>Stop</button>
+        <button class="btn primary" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="inspector">
+    <div class="section-title">Orchestration</div>
+    <div class="stages" id="stages"></div>
+    <div class="section-title">Tokens</div>
+    <div class="usage" id="usage"></div>
+    <div class="section-title">Failover history</div>
+    <div class="history" id="history"><p class="muted">No failovers yet.</p></div>
+  </aside>
+</main>
+
+<div class="overlay" id="overlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="overlay top" id="approval" hidden>
+  <div class="modal small" role="alertdialog" aria-modal="true">
+    <div class="modal-head">Approval needed</div>
+    <pre class="modal-body" id="approvalText"></pre>
+    <div class="modal-foot">
+      <button class="btn" id="denyBtn">Deny</button>
+      <button class="btn primary" id="allowBtn">Allow once</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>/*__JS__*/</script>
+</body>
+</html>
